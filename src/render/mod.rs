@@ -27,7 +27,9 @@ impl Default for RenderConfig {
     fn default() -> Self {
         Self {
             render_profile_config: RenderProfileConfig::default(),
-            overclocker: true,
+            // CAMS (propio/13.0.5): sin overclock salvo que el config.toml lo pida. Nuestro perfil no trae
+            // libnx_over ni el servicio nst:oc; con `true` y sin servicio saldria un error en cada arranque.
+            overclocker: false,
         }
     }
 }
